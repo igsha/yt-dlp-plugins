@@ -26,7 +26,7 @@ class CdnVideoHubIE(InfoExtractor):
 
     def _real_extract(self, url):
         ident = self._match_id(url)
-        sources = self._download_json(url, ident)
+        sources = self._download_json(url, ident, headers={"Referer": "https://plapi.cdnvideohub.com"})
         sources = sources['sources']
         quality = next(iter(sources))
         for q in ["hlsUrl", "dashUrl"]:
